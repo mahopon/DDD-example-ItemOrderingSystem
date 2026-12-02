@@ -22,6 +22,11 @@ public class User {
         this.modifiedAt = Instant.now();
     }
 
+    public void changeName(UserName newName) {
+        name = Objects.requireNonNull(newName);
+        modifiedAt = Instant.now();
+    }
+
     @Override
     public String toString() {
         return "User{" +
@@ -31,10 +36,5 @@ public class User {
                 ", createdAt=" + createdAt +
                 ", modifiedAt=" + modifiedAt +
                 '}';
-    }
-
-    public void changeName(UserName newName) {
-        this.name = Objects.requireNonNull(name);
-        this.modifiedAt = Instant.now();
     }
 }

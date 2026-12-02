@@ -1,7 +1,7 @@
 package entities.value;
 
-public record ListingPrice(long price) {
+public record ListingPrice(long priceInCents) {
     public ListingPrice {
-        if (price < 1) throw new IllegalArgumentException("Price must be 1 cent or more");
+        if (priceInCents < 1) throw new IllegalArgumentException("Price must be 1 cent or more");
     }
 }

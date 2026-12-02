@@ -10,7 +10,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 public class Cart {
-    private UUID user;
+    private final UUID user;
     private final Map<UUID, CartItemQuantity> cartLineItem; // Listing -> quantity
     private final Instant createdAt;
     private Instant modifiedAt;
@@ -35,10 +35,6 @@ public class Cart {
 
     public void changeItemQuantity(UUID listingId, CartItemQuantity quantity) {
         Objects.requireNonNull(quantity);
-        CartItemQuantity qtyInCart;
-        if ((qtyInCart = cartLineItem.get(listingId)) == null) {
-            qtyInCart = new CartItemQuantity(0);
-        }
 
         CartItemQuantity newQuantity = cartLineItem.merge(listingId, quantity, (a, b) -> new CartItemQuantity(a.quantity() - b.quantity()));
         if (newQuantity.quantity() == 0) {
@@ -48,6 +44,16 @@ public class Cart {
 
         cartLineItem.put(listingId, newQuantity);
         modifiedAt = Instant.now();
+    }
+
+    @Override
+    public String toString() {
+        return "Cart{" +
+                "user=" + user +
+                ", cartLineItem=" + cartLineItem +
+                ", createdAt=" + createdAt +
+                ", modifiedAt=" + modifiedAt +
+                '}';
     }
 
     public CartSnapshot checkout() {
