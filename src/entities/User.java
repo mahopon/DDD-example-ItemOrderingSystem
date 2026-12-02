@@ -10,7 +10,7 @@ import java.util.UUID;
 public class User {
     private final UUID id;
     private UserName name;
-    private UserBirthday birthday;
+    private final UserBirthday birthday;
     private final Instant createdAt;
     private Instant modifiedAt;
 

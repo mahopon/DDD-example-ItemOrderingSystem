@@ -30,11 +30,19 @@ public class Store {
     }
 
     public void activateStore() {
+        if (status == StoreStatus.ACTIVE) throw new IllegalStateException("Store is already activated");
         this.status = StoreStatus.ACTIVE;
+        this.modifiedAt = Instant.now();
     }
 
     public void idleStore() {
         this.status = StoreStatus.IDLE;
+        this.modifiedAt = Instant.now();
+    }
+
+    public void transferOwnership(UUID newOwner) {
+        this.owner = Objects.requireNonNull(newOwner);
+        this.modifiedAt = Instant.now();
     }
 
     @Override
@@ -47,10 +55,5 @@ public class Store {
                 ", createdAt=" + createdAt +
                 ", modifiedAt=" + modifiedAt +
                 '}';
-    }
-
-    public void transferOwnership(UUID newOwner) {
-        this.owner = Objects.requireNonNull(newOwner);
-        this.modifiedAt = Instant.now();
     }
 }
