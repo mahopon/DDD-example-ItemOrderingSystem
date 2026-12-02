@@ -1,6 +1,7 @@
 package entities;
 
 import entities.value.CartItemQuantity;
+import entities.value.CartSnapshot;
 
 import java.time.Instant;
 import java.util.List;
@@ -47,5 +48,14 @@ public class Cart {
 
         cartLineItem.put(listingId, newQuantity);
         modifiedAt = Instant.now();
+    }
+
+    public CartSnapshot checkout() {
+        CartSnapshot snapshot = new CartSnapshot(user, Map.copyOf(cartLineItem));
+
+        cartLineItem.clear();
+        modifiedAt = Instant.now();
+
+        return snapshot;
     }
 }
